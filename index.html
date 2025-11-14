@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum AI - Intelligent Search Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="login-logo-icon">Q</div>
+                <h1>Quantum AI</h1>
+                <p>Intelligent Search Platform</p>
+            </div>
+            
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="form-input" 
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input" 
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+                
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">Login</button>
+                
+                <div class="demo-credentials">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Username: <strong>admin</strong> / Password: <strong>admin</strong></p>
+                    <p style="margin-top: 8px; font-size: 12px; opacity: 0.8;">Or use any username/password to login</p>
+                </div>
+                
+                <div class="signup-link">
+                    Don't have an account? <a href="#">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container" id="appContainer">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">Q</div>
+                <h1>Quantum AI</h1>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn">Settings</button>
+                <button class="header-btn">Deploy</button>
+                <button class="header-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="sidebar">
+                <!-- Category 1: Data Sources & Ingestion -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>📊 Data Sources & Ingestion</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('data-ingestion')">
+                            <span class="tree-item-icon">📥</span>
+                            <span>Data Ingestion</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('integration')">
+                            <span class="tree-item-icon">🔌</span>
+                            <span>Integration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Database & Models -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>💾 Database & Models</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('db-recommendation')">
+                            <span class="tree-item-icon">🤖</span>
+                            <span>DB Recommendation</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('models')">
+                            <span class="tree-item-icon">⚙️</span>
+                            <span>AI Models</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Search & Retrieval -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>🔍 Search & Retrieval</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('rag')">
+                            <span class="tree-item-icon">📚</span>
+                            <span>RAG</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('graphrag')">
+                            <span class="tree-item-icon">🕸️</span>
+                            <span>GraphRAG</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('autocomplete')">
+                            <span class="tree-item-icon">⚡</span>
+                            <span>Autocomplete</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('boosting')">
+                            <span class="tree-item-icon">🚀</span>
+                            <span>Boosting</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('image-search')">
+                            <span class="tree-item-icon">🖼️</span>
+                            <span>Image Search</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('facets')">
+                            <span class="tree-item-icon">🎯</span>
+                            <span>Facets</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: AI Features -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>🤖 AI Features</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('copilot')">
+                            <span class="tree-item-icon">✨</span>
+                            <span>Copilot</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('recommendation')">
+                            <span class="tree-item-icon">💡</span>
+                            <span>Recommendation Engine</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('voice')">
+                            <span class="tree-item-icon">🎤</span>
+                            <span>Voice Integration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5: Analytics & Testing -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>📈 Analytics & Testing</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('analytics')">
+                            <span class="tree-item-icon">📊</span>
+                            <span>Analytics Dashboard</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('ab-testing')">
+                            <span class="tree-item-icon">🧪</span>
+                            <span>A/B/C Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Data Ingestion Panel -->
+                <div id="data-ingestion" class="content-panel active">
+                    <div class="panel-header">
+                        <div class="panel-icon">📥</div>
+                        <h2>Data Ingestion Overview</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Monitor and manage your data ingestion pipeline across all connected sources.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>4</h3>
+                            <p>Active Integrations</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>125K</h3>
+                            <p>Records Ingested</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>98.5%</h3>
+                            <p>Success Rate</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Real-time</h3>
+                            <p>Sync Status</p>
+                        </div>
+                    </div>
+
+                    <div class="demo-section">
+                        <h3>Recent Ingestion Activity</h3>
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <h3>🛍️ Shopify</h3>
+                                <p><strong>Last Sync:</strong> 5 mins ago<br><strong>Records:</strong> 1,247 products</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3>💼 SAP</h3>
+                                <p><strong>Last Sync:</strong> 15 mins ago<br><strong>Records:</strong> 8,432 items</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3>📄 PDF Documents</h3>
+                                <p><strong>Last Sync:</strong> 1 hour ago<br><strong>Records:</strong> 3,450 docs</p>
+                            </div>
+                            <div class="feature-card">
+                                <h3>🔌 REST APIs</h3>
+                                <p><strong>Last Sync:</strong> 2 mins ago<br><strong>Records:</strong> 15,823 entries</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration Panel (Consolidated) -->
+                <div id="integration" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🔌</div>
+                        <h2>Integration</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Select and configure integrations for data ingestion. Choose from e-commerce, enterprise systems, documents, and custom APIs.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card" style="cursor: pointer;" onclick="showIntegrationDetail('shopify')">
+                            <div style="font-size: 40px; text-align: center; margin-bottom: 15px;">🛍️</div>
+                            <h3>Shopify</h3>
+                            <p>E-commerce platform integration for product catalogs, inventory, and customer data</p>
+                            <div style="margin-top: 15px;">
+                                <span class="status-badge status-active">Connected</span>
+                            </div>
+                        </div>
+                        <div class="feature-card" style="cursor: pointer;" onclick="showIntegrationDetail('sap')">
+                            <div style="font-size: 40px; text-align: center; margin-bottom: 15px;">💼</div>
+                            <h3>SAP</h3>
+                            <p>Enterprise resource planning (ERP, CRM, SCM) system integration</p>
+                            <div style="margin-top: 15px;">
+                                <span class="status-badge status-active">Connected</span>
+                            </div>
+                        </div>
+                        <div class="feature-card" style="cursor: pointer;" onclick="showIntegrationDetail('pdf')">
+                            <div style="font-size: 40px; text-align: center; margin-bottom: 15px;">📄</div>
+                            <h3>PDF Processing</h3>
+                            <p>Extract and index content from PDF documents with OCR support</p>
+                            <div style="margin-top: 15px;">
+                                <span class="status-badge status-pending">Pending</span>
+                            </div>
+                        </div>
+                        <div class="feature-card" style="cursor: pointer;" onclick="showIntegrationDetail('api')">
+                            <div style="font-size: 40px; text-align: center; margin-bottom: 15px;">🔌</div>
+                            <h3>REST APIs</h3>
+                            <p>Custom API connectors for flexible data ingestion from any source</p>
+                            <div style="margin-top: 15px;">
+                                <span class="status-badge status-active">Connected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Integration Details Container -->
+                    <div id="integration-details" style="margin-top: 30px; display: none;">
+                        <!-- Shopify Details -->
+                        <div id="shopify-details" class="integration-detail" style="display: none;">
+                            <div class="demo-section">
+                                <h3>🛍️ Shopify Integration</h3>
+                                <div class="feature-card" style="border-left-color: #4caf50;">
+                                    <h3>✓ Connected</h3>
+                                    <p><strong>Store:</strong> quantum-store.myshopify.com</p>
+                                    <p><strong>Products Synced:</strong> 1,247</p>
+                                    <p><strong>Last Sync:</strong> 5 minutes ago</p>
+                                    <p><strong>API Version:</strong> 2024-01</p>
+                                </div>
+                                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                    <button class="btn-primary" onclick="analyzeDataSource('shopify', this)">Sync & Analyze Data</button>
+                                    <button class="btn-primary" style="background: #e53935;" onclick="this.textContent='Disconnected'; this.disabled=true;">Disconnect</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SAP Details -->
+                        <div id="sap-details" class="integration-detail" style="display: none;">
+                            <div class="demo-section">
+                                <h3>💼 SAP Integration</h3>
+                                <div class="config-panel">
+                                    <div class="config-item">
+                                        <span><strong>SAP ERP</strong><br><small>Enterprise Resource Planning</small></span>
+                                        <span class="status-badge status-active">Connected</span>
+                                    </div>
+                                    <div class="config-item">
+                                        <span><strong>SAP CRM</strong><br><small>Customer Relationship Management</small></span>
+                                        <span class="status-badge status-pending">Pending</span>
+                                    </div>
+                                    <div class="config-item">
+                                        <span><strong>SAP SCM</strong><br><small>Supply Chain Management</small></span>
+                                        <span class="status-badge status-active">Connected</span>
+                                    </div>
+                                </div>
+                            <div style="margin-top: 15px;">
+                                <input type="text" class="search-box" placeholder="SAP System URL..." style="margin-bottom: 10px;">
+                                <input type="text" class="search-box" placeholder="Client ID...">
+                                <button class="btn-primary" style="margin-top: 15px;" onclick="analyzeDataSource('sap', this)">Connect & Analyze Data</button>
+                            </div>
+                            </div>
+                        </div>
+
+                        <!-- PDF Details -->
+                        <div id="pdf-details" class="integration-detail" style="display: none;">
+                            <div class="demo-section">
+                                <h3>📄 PDF Processing</h3>
+                                <p style="color: var(--text-dark); margin-bottom: 15px;">Extract and index content from PDF documents with advanced OCR capabilities.</p>
+                                <input type="file" id="pdf-upload" class="search-box" accept=".pdf" multiple style="padding: 10px; margin-bottom: 10px;">
+                                <button class="btn-primary" onclick="processPDFAndAnalyze(this)">Upload & Analyze for DB Selection</button>
+
+                                <div class="stats-grid" style="margin-top: 30px;">
+                                    <div class="stat-card">
+                                        <h3>3,450</h3>
+                                        <p>PDFs Processed</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <h3>98.5%</h3>
+                                        <p>OCR Accuracy</p>
+                                    </div>
+                                    <div class="stat-card">
+                                        <h3>15s</h3>
+                                        <p>Avg Processing Time</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- API Details -->
+                        <div id="api-details" class="integration-detail" style="display: none;">
+                            <div class="demo-section">
+                                <h3>🔌 REST API Connectors</h3>
+                                <p style="color: var(--text-dark); margin-bottom: 15px;">Add custom API endpoints for flexible data ingestion.</p>
+                                
+                                <input type="text" class="search-box" placeholder="API Name..." style="margin-bottom: 10px;">
+                                <input type="text" class="search-box" placeholder="Endpoint URL..." style="margin-bottom: 10px;">
+                                <input type="text" class="search-box" placeholder="API Key..." style="margin-bottom: 10px;">
+                                <select class="search-box" style="margin-bottom: 10px;">
+                                    <option>GET</option>
+                                    <option>POST</option>
+                                    <option>PUT</option>
+                                </select>
+                                <button class="btn-primary" onclick="analyzeDataSource('api', this)">Add & Analyze Connector</button>
+
+                                <div class="data-source-list" style="margin-top: 30px;">
+                                    <div class="data-source-item">
+                                        <div class="source-icon">🔌</div>
+                                        <div class="source-info">
+                                            <h4>Custom Product API</h4>
+                                            <p>https://api.example.com/products</p>
+                                        </div>
+                                        <span class="status-badge status-active">Active</span>
+                                    </div>
+                                    <div class="data-source-item">
+                                        <div class="source-icon">🔌</div>
+                                        <div class="source-info">
+                                            <h4>Inventory API</h4>
+                                            <p>https://api.example.com/inventory</p>
+                                        </div>
+                                        <span class="status-badge status-active">Active</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DB Recommendation Panel -->
+                <div id="db-recommendation" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🤖</div>
+                        <h2>Database Recommendation</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">AI-powered database selection based on your data characteristics. Upload data to get intelligent recommendations.</p>
+                    
+                    <div id="db-recommendation-content">
+                        <!-- Initial State: No Analysis Yet -->
+                        <div id="no-analysis-state" class="demo-section">
+                            <h3>📊 How It Works</h3>
+                            <div class="feature-grid">
+                                <div class="feature-card">
+                                    <h3>1. Upload Data</h3>
+                                    <p>Upload your documents through the Integration panel (PDF, SAP, Shopify, APIs)</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h3>2. AI Analysis</h3>
+                                    <p>Our AI analyzes your data structure, relationships, and content type</p>
+                                </div>
+                                <div class="feature-card">
+                                    <h3>3. Get Recommendation</h3>
+                                    <p>Receive intelligent recommendation: Vector DB or Graph DB with reasoning</p>
+                                </div>
+                            </div>
+
+                            <div style="margin-top: 30px; text-align: center; padding: 40px; background: var(--bg-light); border-radius: 12px;">
+                                <div style="font-size: 64px; margin-bottom: 20px;">📁</div>
+                                <h3 style="color: var(--text-light); margin-bottom: 10px;">No Data Analyzed Yet</h3>
+                                <p style="color: var(--text-dark); margin-bottom: 20px;">Upload data through Integration panel to get started</p>
+                                <button class="btn-primary" onclick="showPanel('integration')">Go to Integration</button>
+                            </div>
+                        </div>
+
+                        <!-- Recommendation Results (Hidden Initially) -->
+                        <div id="recommendation-results" style="display: none;">
+                            <div class="demo-section">
+                                <h3>🎯 AI Analysis Complete</h3>
+                                <div id="recommendation-card" class="feature-card" style="border-left-width: 8px; padding: 30px;">
+                                    <!-- Dynamically filled by JavaScript -->
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+                                <!-- Vector DB Details -->
+                                <div class="demo-section">
+                                    <h3>🔢 Vector Database</h3>
+                                    <div class="feature-grid">
+                                        <div class="feature-card">
+                                            <h3>Pinecone</h3>
+                                            <p>Managed vector database with ultra-low latency queries</p>
+                                        </div>
+                                        <div class="feature-card">
+                                            <h3>Weaviate</h3>
+                                            <p>Open-source vector search engine with ML models</p>
+                                        </div>
+                                        <div class="feature-card">
+                                            <h3>Milvus</h3>
+                                            <p>Highly scalable vector database for AI applications</p>
+                                        </div>
+                                    </div>
+                                    <div class="stats-grid" style="margin-top: 20px;">
+                                        <div class="stat-card">
+                                            <h3>45ms</h3>
+                                            <p>Avg Query Time</p>
+                                        </div>
+                                        <div class="stat-card">
+                                            <h3>99.9%</h3>
+                                            <p>Similarity Accuracy</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Graph DB Details -->
+                                <div class="demo-section">
+                                    <h3>🕸️ Graph Database</h3>
+                                    <div class="feature-grid">
+                                        <div class="feature-card">
+                                            <h3>Neo4j</h3>
+                                            <p>Leading graph database with Cypher query language</p>
+                                        </div>
+                                        <div class="feature-card">
+                                            <h3>Amazon Neptune</h3>
+                                            <p>Fully managed graph database service</p>
+                                        </div>
+                                        <div class="feature-card">
+                                            <h3>ArangoDB</h3>
+                                            <p>Multi-model database with graph capabilities</p>
+                                        </div>
+                                    </div>
+                                    <div class="stats-grid" style="margin-top: 20px;">
+                                        <div class="stat-card">
+                                            <h3>50ms</h3>
+                                            <p>Avg Query Time</p>
+                                        </div>
+                                        <div class="stat-card">
+                                            <h3>99.5%</h3>
+                                            <p>Relationship Accuracy</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="demo-section" style="margin-top: 30px;">
+                                <h3>⚙️ Configure Selected Database</h3>
+                                <button class="btn-primary" id="configure-db-btn" onclick="configureDatabase()">
+                                    Configure Recommended Database
+                                </button>
+                                <button class="btn-primary" style="background: #64b5f6; margin-left: 10px;" onclick="analyzeNewData()">
+                                    Analyze New Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Models Panel -->
+                <div id="models" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🤖</div>
+                        <h2>AI Models</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Configure and manage AI models for search and recommendations.</p>
+                    
+                    <div class="config-panel">
+                        <div class="config-item">
+                            <span><strong>GPT-4 Turbo</strong><br><small>Advanced language model</small></span>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                        </div>
+                        <div class="config-item">
+                            <span><strong>BERT Embeddings</strong><br><small>Semantic text embeddings</small></span>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                        </div>
+                        <div class="config-item">
+                            <span><strong>CLIP</strong><br><small>Image-text matching</small></span>
+                            <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                        </div>
+                        <div class="config-item">
+                            <span><strong>T5</strong><br><small>Text-to-text transformer</small></span>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RAG Panel -->
+                <div id="rag" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">📚</div>
+                        <h2>RAG (Retrieval Augmented Generation)</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Enhance AI responses with relevant context from your knowledge base.</p>
+                    
+                    <div class="demo-section">
+                        <h3>Try RAG Search</h3>
+                        <input type="text" class="search-box" id="rag-input" placeholder="Ask a question...">
+                        <button class="btn-primary" onclick="simulateRAG()">Search & Generate</button>
+                        <div id="rag-result" style="margin-top: 20px; padding: 20px; background: var(--bg-light); border-radius: 12px; display: none;">
+                            <h4 style="color: var(--text-light); margin-bottom: 10px;">AI Response:</h4>
+                            <p id="rag-answer" style="color: var(--text-dark); line-height: 1.8;"></p>
+                        </div>
+                    </div>
+
+                    <div class="feature-grid" style="margin-top: 30px;">
+                        <div class="feature-card">
+                            <h3>Context Retrieval</h3>
+                            <p>Find relevant documents from vector database</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>LLM Integration</h3>
+                            <p>Generate responses with retrieved context</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Source Citation</h3>
+                            <p>Track and display information sources</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GraphRAG Panel -->
+                <div id="graphrag" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🕸️</div>
+                        <h2>GraphRAG</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Leverage graph relationships for enhanced retrieval and generation.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>Entity Linking</h3>
+                            <p>Connect related entities across documents</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Multi-hop Reasoning</h3>
+                            <p>Navigate complex relationship chains</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Knowledge Graph</h3>
+                            <p>Build comprehensive knowledge networks</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Graph Traversal</h3>
+                            <p>Intelligent path finding algorithms</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-placeholder">
+                        📊 Knowledge Graph Visualization
+                    </div>
+                </div>
+
+                <!-- Autocomplete Panel -->
+                <div id="autocomplete" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">⚡</div>
+                        <h2>Autocomplete</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Provide instant search suggestions as users type.</p>
+                    
+                    <div class="demo-section">
+                        <h3>Try Autocomplete</h3>
+                        <input type="text" class="search-box" id="autocomplete-input" placeholder="Start typing..." oninput="showAutocomplete(this.value)">
+                        <div id="autocomplete-results" style="margin-top: 10px;"></div>
+                    </div>
+
+                    <div class="config-panel" style="margin-top: 30px;">
+                        <div class="config-item">
+                            <span><strong>Enable Typo Tolerance</strong><br><small>Fuzzy matching for misspellings</small></span>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                        </div>
+                        <div class="config-item">
+                            <span><strong>Personalized Suggestions</strong><br><small>Based on user history</small></span>
+                            <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                        </div>
+                        <div class="config-item">
+                            <span><strong>Popular Queries</strong><br><small>Show trending searches</small></span>
+                            <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boosting Panel -->
+                <div id="boosting" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🚀</div>
+                        <h2>Search Boosting</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Enhance search relevance by boosting specific fields or criteria.</p>
+                    
+                    <div class="config-panel">
+                        <div class="config-item">
+                            <span><strong>Title Boost</strong><br><small>Weight: 2.5x</small></span>
+                            <input type="range" min="1" max="5" value="2.5" step="0.5" style="width: 150px;" oninput="updateBoostValue(this, 'title')">
+                        </div>
+                        <div class="config-item">
+                            <span><strong>Description Boost</strong><br><small>Weight: 1.5x</small></span>
+                            <input type="range" min="1" max="5" value="1.5" step="0.5" style="width: 150px;" oninput="updateBoostValue(this, 'description')">
+                        </div>
+                        <div class="config-item">
+                            <span><strong>Recency Boost</strong><br><small>Weight: 1.8x</small></span>
+                            <input type="range" min="1" max="5" value="1.8" step="0.5" style="width: 150px;" oninput="updateBoostValue(this, 'recency')">
+                        </div>
+                        <div class="config-item">
+                            <span><strong>Popularity Boost</strong><br><small>Weight: 2.0x</small></span>
+                            <input type="range" min="1" max="5" value="2.0" step="0.5" style="width: 150px;" oninput="updateBoostValue(this, 'popularity')">
+                        </div>
+                    </div>
+
+                    <div class="demo-section" style="margin-top: 30px;">
+                        <button class="btn-primary" onclick="showAlert('Boosting configuration saved successfully!')">Apply Boosting Rules</button>
+                    </div>
+                </div>
+
+                <!-- Image Search Panel -->
+                <div id="image-search" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🖼️</div>
+                        <h2>Image Search</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Search by image or find similar images using computer vision.</p>
+                    
+                    <div class="demo-section">
+                        <h3>Upload Image or Enter URL</h3>
+                        <input type="text" class="search-box" placeholder="Enter image URL or description...">
+                        <button class="btn-primary" onclick="simulateImageSearch()">Search Images</button>
+                        <div id="image-results" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px;"></div>
+                    </div>
+
+                    <div class="feature-grid" style="margin-top: 30px;">
+                        <div class="feature-card">
+                            <h3>Visual Similarity</h3>
+                            <p>Find visually similar images</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Object Detection</h3>
+                            <p>Identify objects within images</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>OCR</h3>
+                            <p>Extract text from images</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- A/B/C Testing Panel -->
+                <div id="ab-testing" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🧪</div>
+                        <h2>A/B/C Testing</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Test different search algorithms and ranking strategies.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card" style="border-left-color: #4caf50;">
+                            <h3>Variant A: Default</h3>
+                            <p><strong>Traffic:</strong> 33%</p>
+                            <p><strong>CTR:</strong> 12.5%</p>
+                            <p><strong>Conv. Rate:</strong> 3.2%</p>
+                        </div>
+                        <div class="feature-card" style="border-left-color: #2196f3;">
+                            <h3>Variant B: Boosted</h3>
+                            <p><strong>Traffic:</strong> 33%</p>
+                            <p><strong>CTR:</strong> 15.8%</p>
+                            <p><strong>Conv. Rate:</strong> 4.1%</p>
+                        </div>
+                        <div class="feature-card" style="border-left-color: #ff9800;">
+                            <h3>Variant C: ML-Ranked</h3>
+                            <p><strong>Traffic:</strong> 34%</p>
+                            <p><strong>CTR:</strong> 18.2%</p>
+                            <p><strong>Conv. Rate:</strong> 5.3%</p>
+                        </div>
+                    </div>
+
+                    <div class="demo-section" style="margin-top: 30px;">
+                        <h3>Create New Test</h3>
+                        <input type="text" class="search-box" placeholder="Test name..." style="margin-bottom: 10px;">
+                        <input type="text" class="search-box" placeholder="Description...">
+                        <button class="btn-primary" onclick="showAlert('A/B/C test created successfully!')">Create Test</button>
+                    </div>
+                </div>
+
+                <!-- Copilot Panel -->
+                <div id="copilot" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">✨</div>
+                        <h2>AI Copilot</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Intelligent assistant for search optimization and user guidance.</p>
+                    
+                    <div class="demo-section">
+                        <h3>Chat with Quantum AI Copilot</h3>
+                        <div style="background: var(--bg-light); padding: 20px; border-radius: 12px; margin-bottom: 15px; min-height: 200px; max-height: 400px; overflow-y: auto;" id="copilot-chat">
+                            <div style="background: white; padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 4px solid var(--accent-green);">
+                                <strong style="color: var(--text-light);">Copilot:</strong>
+                                <p style="margin-top: 5px; color: var(--text-dark);">Hello! I'm your Quantum AI Copilot. How can I help you optimize your search today?</p>
+                            </div>
+                        </div>
+                        <input type="text" class="search-box" id="copilot-input" placeholder="Ask me anything..." onkeypress="if(event.key==='Enter') sendCopilotMessage()">
+                        <button class="btn-primary" onclick="sendCopilotMessage()">Send Message</button>
+                    </div>
+                </div>
+
+                <!-- Recommendation Panel -->
+                <div id="recommendation" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">💡</div>
+                        <h2>Recommendation Engine</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Personalized product and content recommendations.</p>
+                    
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>Collaborative Filtering</h3>
+                            <p>User-based similarity recommendations</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Content-Based</h3>
+                            <p>Feature similarity matching</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Hybrid Approach</h3>
+                            <p>Combined recommendation strategies</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Deep Learning</h3>
+                            <p>Neural network-based predictions</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid" style="margin-top: 30px;">
+                        <div class="stat-card">
+                            <h3>85%</h3>
+                            <p>Accuracy Rate</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>2.5M</h3>
+                            <p>Daily Recommendations</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>42%</h3>
+                            <p>Click-through Rate</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Facets Panel -->
+                <div id="facets" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🎯</div>
+                        <h2>Faceted Search</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Enable filtered navigation with dynamic facets.</p>
+                    
+                    <div class="demo-section">
+                        <h3>Active Facets</h3>
+                        <div class="config-panel">
+                            <div class="config-item">
+                                <span><strong>Category</strong><br><small>15 values</small></span>
+                                <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                            <div class="config-item">
+                                <span><strong>Price Range</strong><br><small>Dynamic ranges</small></span>
+                                <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                            <div class="config-item">
+                                <span><strong>Brand</strong><br><small>45 brands</small></span>
+                                <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                            <div class="config-item">
+                                <span><strong>Rating</strong><br><small>1-5 stars</small></span>
+                                <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+                            </div>
+                            <div class="config-item">
+                                <span><strong>Availability</strong><br><small>In stock / Out of stock</small></span>
+                                <div class="toggle-switch active" onclick="toggleSwitch(this)"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Voice Integration Panel -->
+                <div id="voice" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">🎤</div>
+                        <h2>Voice Integration</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Enable voice-powered search and commands.</p>
+                    
+                    <div class="voice-control">
+                        <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">🎤</button>
+                        <div style="text-align: center;">
+                            <h3 style="color: var(--text-light); margin-bottom: 10px;">Click to Speak</h3>
+                            <p id="voice-status" style="color: var(--text-dark);">Ready to listen</p>
+                            <p id="voice-transcript" style="margin-top: 15px; color: var(--text-light); font-style: italic;"></p>
+                        </div>
+                    </div>
+
+                    <div class="feature-grid" style="margin-top: 30px;">
+                        <div class="feature-card">
+                            <h3>Speech Recognition</h3>
+                            <p>Convert speech to text queries</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Voice Commands</h3>
+                            <p>Navigate with voice controls</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>Multi-language</h3>
+                            <p>Support for 50+ languages</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Panel -->
+                <div id="analytics" class="content-panel">
+                    <div class="panel-header">
+                        <div class="panel-icon">📊</div>
+                        <h2>Analytics Dashboard</h2>
+                    </div>
+                    <p style="color: var(--text-dark); margin-bottom: 20px;">Monitor search performance and user behavior with real-time analytics.</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>1.2M</h3>
+                            <p>Total Searches</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>125ms</h3>
+                            <p>Avg Response Time</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>95.8%</h3>
+                            <p>Success Rate</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>4.2/5</h3>
+                            <p>User Satisfaction</p>
+                        </div>
+                    </div>
+
+                    <!-- Line Chart: Search Volume Trends -->
+                    <div class="demo-section" style="margin-top: 30px;">
+                        <h3>📈 Search Volume Trends (Last 30 Days)</h3>
+                        <div class="line-chart-container">
+                            <canvas id="searchVolumeChart" class="chart-canvas"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Bar Chart: Top Search Queries -->
+                    <div class="demo-section" style="margin-top: 30px;">
+                        <h3>📊 Top Search Queries</h3>
+                        <div class="bar-chart">
+                            <div class="bar-item">
+                                <div class="bar-label">wireless headphones</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 95%;" data-value="15.2K"></div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">laptop deals</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 84%;" data-value="12.8K"></div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">smartphone</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 72%;" data-value="11.5K"></div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">gaming laptop</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 58%;" data-value="9.2K"></div>
+                                </div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">bluetooth speaker</div>
+                                <div class="bar-container">
+                                    <div class="bar-fill" style="width: 45%;" data-value="7.1K"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+                        <!-- Pie Chart: Search Categories -->
+                        <div class="demo-section">
+                            <h3>🎯 Search Categories Distribution</h3>
+                            <div class="pie-chart-container">
+                                <svg class="pie-chart" viewBox="0 0 200 200">
+                                    <!-- Electronics: 35% -->
+                                    <circle class="pie-segment" cx="100" cy="100" r="80" 
+                                            stroke="#81c784" stroke-width="60" fill="none"
+                                            stroke-dasharray="175.93 502.65" stroke-dashoffset="0" 
+                                            transform="rotate(-90 100 100)"></circle>
+                                    <!-- Fashion: 25% -->
+                                    <circle class="pie-segment" cx="100" cy="100" r="80" 
+                                            stroke="#64b5f6" stroke-width="60" fill="none"
+                                            stroke-dasharray="157.08 502.65" stroke-dashoffset="-175.93" 
+                                            transform="rotate(-90 100 100)"></circle>
+                                    <!-- Home: 20% -->
+                                    <circle class="pie-segment" cx="100" cy="100" r="80" 
+                                            stroke="#ffb74d" stroke-width="60" fill="none"
+                                            stroke-dasharray="125.66 502.65" stroke-dashoffset="-333.01" 
+                                            transform="rotate(-90 100 100)"></circle>
+                                    <!-- Sports: 12% -->
+                                    <circle class="pie-segment" cx="100" cy="100" r="80" 
+                                            stroke="#e57373" stroke-width="60" fill="none"
+                                            stroke-dasharray="75.40 502.65" stroke-dashoffset="-458.67" 
+                                            transform="rotate(-90 100 100)"></circle>
+                                    <!-- Others: 8% -->
+                                    <circle class="pie-segment" cx="100" cy="100" r="80" 
+                                            stroke="#9575cd" stroke-width="60" fill="none"
+                                            stroke-dasharray="50.27 502.65" stroke-dashoffset="-534.07" 
+                                            transform="rotate(-90 100 100)"></circle>
+                                </svg>
+                                <div class="pie-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background: #81c784;"></span>
+                                        <span>Electronics (35%)</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background: #64b5f6;"></span>
+                                        <span>Fashion (25%)</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background: #ffb74d;"></span>
+                                        <span>Home & Garden (20%)</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background: #e57373;"></span>
+                                        <span>Sports (12%)</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background: #9575cd;"></span>
+                                        <span>Others (8%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Donut Chart: User Engagement -->
+                        <div class="demo-section">
+                            <h3>💡 User Engagement Metrics</h3>
+                            <div class="donut-chart-container">
+                                <div class="donut-chart">
+                                    <div class="donut-segment" style="--percentage: 85; --color: #81c784; --offset: 0;">
+                                        <div class="donut-label">
+                                            <div class="donut-value">85%</div>
+                                            <div class="donut-text">Successful</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="engagement-stats">
+                                    <div class="engagement-item">
+                                        <span style="color: #81c784; font-size: 20px;">●</span>
+                                        <div>
+                                            <strong>Click-through Rate</strong>
+                                            <p>68.5% average</p>
+                                        </div>
+                                    </div>
+                                    <div class="engagement-item">
+                                        <span style="color: #64b5f6; font-size: 20px;">●</span>
+                                        <div>
+                                            <strong>Bounce Rate</strong>
+                                            <p>12.3% overall</p>
+                                        </div>
+                                    </div>
+                                    <div class="engagement-item">
+                                        <span style="color: #ffb74d; font-size: 20px;">●</span>
+                                        <div>
+                                            <strong>Time on Results</strong>
+                                            <p>2m 45s average</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Stats -->
+                    <div class="feature-grid" style="margin-top: 30px;">
+                        <div class="feature-card">
+                            <h3>⚠️ Zero Results</h3>
+                            <p><strong>2.1%</strong> of queries<br>Main causes: Misspellings & rare terms</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>🔍 Popular Filters</h3>
+                            <p>Price: <strong>45%</strong><br>Category: <strong>38%</strong><br>Brand: <strong>32%</strong></p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>⏰ Peak Hours</h3>
+                            <p><strong>12 PM - 2 PM</strong><br><strong>6 PM - 9 PM</strong></p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>📱 Device Breakdown</h3>
+                            <p>Mobile: <strong>62%</strong><br>Desktop: <strong>32%</strong><br>Tablet: <strong>6%</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

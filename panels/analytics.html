@@ -1,0 +1,187 @@
+<!-- Analytics Panel -->
+<div class="panel-header">
+    <div class="panel-icon">📊</div>
+    <h2>Analytics Dashboard</h2>
+</div>
+<p style="color: var(--text-dark); margin-bottom: 20px;">Monitor search performance and user behavior with real-time analytics.</p>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>1.2M</h3>
+        <p>Total Searches</p>
+    </div>
+    <div class="stat-card">
+        <h3>125ms</h3>
+        <p>Avg Response Time</p>
+    </div>
+    <div class="stat-card">
+        <h3>95.8%</h3>
+        <p>Success Rate</p>
+    </div>
+    <div class="stat-card">
+        <h3>4.2/5</h3>
+        <p>User Satisfaction</p>
+    </div>
+</div>
+
+<!-- Line Chart: Search Volume Trends -->
+<div class="demo-section" style="margin-top: 30px;">
+    <h3>📈 Search Volume Trends (Last 30 Days)</h3>
+    <div class="line-chart-container">
+        <canvas id="searchVolumeChart" class="chart-canvas"></canvas>
+    </div>
+</div>
+
+<!-- Bar Chart: Top Search Queries -->
+<div class="demo-section" style="margin-top: 30px;">
+    <h3>📊 Top Search Queries</h3>
+    <div class="bar-chart">
+        <div class="bar-item">
+            <div class="bar-label">wireless headphones</div>
+            <div class="bar-container">
+                <div class="bar-fill" style="width: 95%;" data-value="15.2K"></div>
+            </div>
+        </div>
+        <div class="bar-item">
+            <div class="bar-label">laptop deals</div>
+            <div class="bar-container">
+                <div class="bar-fill" style="width: 84%;" data-value="12.8K"></div>
+            </div>
+        </div>
+        <div class="bar-item">
+            <div class="bar-label">smartphone</div>
+            <div class="bar-container">
+                <div class="bar-fill" style="width: 72%;" data-value="11.5K"></div>
+            </div>
+        </div>
+        <div class="bar-item">
+            <div class="bar-label">gaming laptop</div>
+            <div class="bar-container">
+                <div class="bar-fill" style="width: 58%;" data-value="9.2K"></div>
+            </div>
+        </div>
+        <div class="bar-item">
+            <div class="bar-label">bluetooth speaker</div>
+            <div class="bar-container">
+                <div class="bar-fill" style="width: 45%;" data-value="7.1K"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+    <!-- Pie Chart: Search Categories -->
+    <div class="demo-section">
+        <h3>🎯 Search Categories Distribution</h3>
+        <div class="pie-chart-container">
+            <svg class="pie-chart" viewBox="0 0 200 200">
+                <!-- Electronics: 35% -->
+                <circle class="pie-segment" cx="100" cy="100" r="80" 
+                        stroke="#81c784" stroke-width="60" fill="none"
+                        stroke-dasharray="175.93 502.65" stroke-dashoffset="0" 
+                        transform="rotate(-90 100 100)"></circle>
+                <!-- Fashion: 25% -->
+                <circle class="pie-segment" cx="100" cy="100" r="80" 
+                        stroke="#64b5f6" stroke-width="60" fill="none"
+                        stroke-dasharray="157.08 502.65" stroke-dashoffset="-175.93" 
+                        transform="rotate(-90 100 100)"></circle>
+                <!-- Home: 20% -->
+                <circle class="pie-segment" cx="100" cy="100" r="80" 
+                        stroke="#ffb74d" stroke-width="60" fill="none"
+                        stroke-dasharray="125.66 502.65" stroke-dashoffset="-333.01" 
+                        transform="rotate(-90 100 100)"></circle>
+                <!-- Sports: 12% -->
+                <circle class="pie-segment" cx="100" cy="100" r="80" 
+                        stroke="#e57373" stroke-width="60" fill="none"
+                        stroke-dasharray="75.40 502.65" stroke-dashoffset="-458.67" 
+                        transform="rotate(-90 100 100)"></circle>
+                <!-- Others: 8% -->
+                <circle class="pie-segment" cx="100" cy="100" r="80" 
+                        stroke="#9575cd" stroke-width="60" fill="none"
+                        stroke-dasharray="50.27 502.65" stroke-dashoffset="-534.07" 
+                        transform="rotate(-90 100 100)"></circle>
+            </svg>
+            <div class="pie-legend">
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #81c784;"></span>
+                    <span>Electronics (35%)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #64b5f6;"></span>
+                    <span>Fashion (25%)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #ffb74d;"></span>
+                    <span>Home & Garden (20%)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #e57373;"></span>
+                    <span>Sports (12%)</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color" style="background: #9575cd;"></span>
+                    <span>Others (8%)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Donut Chart: User Engagement -->
+    <div class="demo-section">
+        <h3>💡 User Engagement Metrics</h3>
+        <div class="donut-chart-container">
+            <div class="donut-chart">
+                <div class="donut-segment" style="--percentage: 85; --color: #81c784; --offset: 0;">
+                    <div class="donut-label">
+                        <div class="donut-value">85%</div>
+                        <div class="donut-text">Successful</div>
+                    </div>
+                </div>
+            </div>
+            <div class="engagement-stats">
+                <div class="engagement-item">
+                    <span style="color: #81c784; font-size: 20px;">●</span>
+                    <div>
+                        <strong>Click-through Rate</strong>
+                        <p>68.5% average</p>
+                    </div>
+                </div>
+                <div class="engagement-item">
+                    <span style="color: #64b5f6; font-size: 20px;">●</span>
+                    <div>
+                        <strong>Bounce Rate</strong>
+                        <p>12.3% overall</p>
+                    </div>
+                </div>
+                <div class="engagement-item">
+                    <span style="color: #ffb74d; font-size: 20px;">●</span>
+                    <div>
+                        <strong>Time on Results</strong>
+                        <p>2m 45s average</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional Stats -->
+<div class="feature-grid" style="margin-top: 30px;">
+    <div class="feature-card">
+        <h3>⚠️ Zero Results</h3>
+        <p><strong>2.1%</strong> of queries<br>Main causes: Misspellings & rare terms</p>
+    </div>
+    <div class="feature-card">
+        <h3>🔍 Popular Filters</h3>
+        <p>Price: <strong>45%</strong><br>Category: <strong>38%</strong><br>Brand: <strong>32%</strong></p>
+    </div>
+    <div class="feature-card">
+        <h3>⏰ Peak Hours</h3>
+        <p><strong>12 PM - 2 PM</strong><br><strong>6 PM - 9 PM</strong></p>
+    </div>
+    <div class="feature-card">
+        <h3>📱 Device Breakdown</h3>
+        <p>Mobile: <strong>62%</strong><br>Desktop: <strong>32%</strong><br>Tablet: <strong>6%</strong></p>
+    </div>
+</div>
+

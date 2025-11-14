@@ -1,0 +1,151 @@
+<!-- Integration Panel (Consolidated) -->
+<div class="panel-header">
+    <div class="panel-icon">🔌</div>
+    <h2>Integration</h2>
+</div>
+<p style="color: var(--text-dark); margin-bottom: 20px;">Select and configure integrations for data ingestion. Choose from e-commerce, enterprise systems, documents, and custom APIs.</p>
+
+<div class="feature-grid">
+    <div class="feature-card" style="cursor: pointer;" onclick="showIntegrationDetail('shopify')">
+        <div style="font-size: 40px; text-align: center; margin-bottom: 15px;">🛍️</div>
+        <h3>Shopify</h3>
+        <p>E-commerce platform integration for product catalogs, inventory, and customer data</p>
+        <div style="margin-top: 15px;">
+            <span class="status-badge status-active">Connected</span>
+        </div>
+    </div>
+    <div class="feature-card" style="cursor: pointer;" onclick="showIntegrationDetail('sap')">
+        <div style="font-size: 40px; text-align: center; margin-bottom: 15px;">💼</div>
+        <h3>SAP</h3>
+        <p>Enterprise resource planning (ERP, CRM, SCM) system integration</p>
+        <div style="margin-top: 15px;">
+            <span class="status-badge status-active">Connected</span>
+        </div>
+    </div>
+    <div class="feature-card" style="cursor: pointer;" onclick="showIntegrationDetail('pdf')">
+        <div style="font-size: 40px; text-align: center; margin-bottom: 15px;">📄</div>
+        <h3>PDF Processing</h3>
+        <p>Extract and index content from PDF documents with OCR support</p>
+        <div style="margin-top: 15px;">
+            <span class="status-badge status-pending">Pending</span>
+        </div>
+    </div>
+    <div class="feature-card" style="cursor: pointer;" onclick="showIntegrationDetail('api')">
+        <div style="font-size: 40px; text-align: center; margin-bottom: 15px;">🔌</div>
+        <h3>REST APIs</h3>
+        <p>Custom API connectors for flexible data ingestion from any source</p>
+        <div style="margin-top: 15px;">
+            <span class="status-badge status-active">Connected</span>
+        </div>
+    </div>
+</div>
+
+<!-- Integration Details Container -->
+<div id="integration-details" style="margin-top: 30px; display: none;">
+    <!-- Shopify Details -->
+    <div id="shopify-details" class="integration-detail" style="display: none;">
+        <div class="demo-section">
+            <h3>🛍️ Shopify Integration</h3>
+            <div class="feature-card" style="border-left-color: #4caf50;">
+                <h3>✓ Connected</h3>
+                <p><strong>Store:</strong> quantum-store.myshopify.com</p>
+                <p><strong>Products Synced:</strong> 1,247</p>
+                <p><strong>Last Sync:</strong> 5 minutes ago</p>
+                <p><strong>API Version:</strong> 2024-01</p>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="btn-primary" onclick="showAlert('Syncing products from Shopify...')">Sync Now</button>
+                <button class="btn-primary" style="background: #e53935;" onclick="showAlert('Shopify disconnected')">Disconnect</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SAP Details -->
+    <div id="sap-details" class="integration-detail" style="display: none;">
+        <div class="demo-section">
+            <h3>💼 SAP Integration</h3>
+            <div class="config-panel">
+                <div class="config-item">
+                    <span><strong>SAP ERP</strong><br><small>Enterprise Resource Planning</small></span>
+                    <span class="status-badge status-active">Connected</span>
+                </div>
+                <div class="config-item">
+                    <span><strong>SAP CRM</strong><br><small>Customer Relationship Management</small></span>
+                    <span class="status-badge status-pending">Pending</span>
+                </div>
+                <div class="config-item">
+                    <span><strong>SAP SCM</strong><br><small>Supply Chain Management</small></span>
+                    <span class="status-badge status-active">Connected</span>
+                </div>
+            </div>
+            <div style="margin-top: 15px;">
+                <input type="text" class="search-box" placeholder="SAP System URL..." style="margin-bottom: 10px;">
+                <input type="text" class="search-box" placeholder="Client ID...">
+                <button class="btn-primary" style="margin-top: 15px;" onclick="showAlert('SAP connection configured!')">Configure Connection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Details -->
+    <div id="pdf-details" class="integration-detail" style="display: none;">
+        <div class="demo-section">
+            <h3>📄 PDF Processing</h3>
+            <p style="color: var(--text-dark); margin-bottom: 15px;">Extract and index content from PDF documents with advanced OCR capabilities.</p>
+            <input type="file" class="search-box" accept=".pdf" multiple style="padding: 10px; margin-bottom: 10px;">
+            <button class="btn-primary" onclick="showAlert('PDF uploaded and processing started!')">Upload & Process</button>
+
+            <div class="stats-grid" style="margin-top: 30px;">
+                <div class="stat-card">
+                    <h3>3,450</h3>
+                    <p>PDFs Processed</p>
+                </div>
+                <div class="stat-card">
+                    <h3>98.5%</h3>
+                    <p>OCR Accuracy</p>
+                </div>
+                <div class="stat-card">
+                    <h3>15s</h3>
+                    <p>Avg Processing Time</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- API Details -->
+    <div id="api-details" class="integration-detail" style="display: none;">
+        <div class="demo-section">
+            <h3>🔌 REST API Connectors</h3>
+            <p style="color: var(--text-dark); margin-bottom: 15px;">Add custom API endpoints for flexible data ingestion.</p>
+            
+            <input type="text" class="search-box" placeholder="API Name..." style="margin-bottom: 10px;">
+            <input type="text" class="search-box" placeholder="Endpoint URL..." style="margin-bottom: 10px;">
+            <input type="text" class="search-box" placeholder="API Key..." style="margin-bottom: 10px;">
+            <select class="search-box" style="margin-bottom: 10px;">
+                <option>GET</option>
+                <option>POST</option>
+                <option>PUT</option>
+            </select>
+            <button class="btn-primary" onclick="showAlert('API connector created successfully!')">Add Connector</button>
+
+            <div class="data-source-list" style="margin-top: 30px;">
+                <div class="data-source-item">
+                    <div class="source-icon">🔌</div>
+                    <div class="source-info">
+                        <h4>Custom Product API</h4>
+                        <p>https://api.example.com/products</p>
+                    </div>
+                    <span class="status-badge status-active">Active</span>
+                </div>
+                <div class="data-source-item">
+                    <div class="source-icon">🔌</div>
+                    <div class="source-info">
+                        <h4>Inventory API</h4>
+                        <p>https://api.example.com/inventory</p>
+                    </div>
+                    <span class="status-badge status-active">Active</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum AI - Intelligent Search Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-container">
+            <div class="login-logo">
+                <div class="login-logo-icon">Q</div>
+                <h1>Quantum AI</h1>
+                <p>Intelligent Search Platform</p>
+            </div>
+            
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="form-input" 
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        class="form-input" 
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+                
+                <div class="login-options">
+                    <label class="remember-me">
+                        <input type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="login-btn">Login</button>
+                
+                <div class="demo-credentials">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Username: <strong>admin</strong> / Password: <strong>admin</strong></p>
+                    <p style="margin-top: 8px; font-size: 12px; opacity: 0.8;">Or use any username/password to login</p>
+                </div>
+                
+                <div class="signup-link">
+                    Don't have an account? <a href="#">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div class="app-container" id="appContainer">
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">Q</div>
+                <h1>Quantum AI</h1>
+            </div>
+            <div class="header-actions">
+                <button class="header-btn">Settings</button>
+                <button class="header-btn">Deploy</button>
+                <button class="header-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="sidebar">
+                <!-- Category 1: Data Sources & Ingestion -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>📊 Data Sources & Ingestion</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('data-ingestion')">
+                            <span class="tree-item-icon">📥</span>
+                            <span>Data Ingestion</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('integration')">
+                            <span class="tree-item-icon">🔌</span>
+                            <span>Integration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Database & Models -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>💾 Database & Models</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('db-recommendation')">
+                            <span class="tree-item-icon">🤖</span>
+                            <span>DB Recommendation</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('models')">
+                            <span class="tree-item-icon">⚙️</span>
+                            <span>AI Models</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: Search & Retrieval -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>🔍 Search & Retrieval</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('rag')">
+                            <span class="tree-item-icon">📚</span>
+                            <span>RAG</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('graphrag')">
+                            <span class="tree-item-icon">🕸️</span>
+                            <span>GraphRAG</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('autocomplete')">
+                            <span class="tree-item-icon">⚡</span>
+                            <span>Autocomplete</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('boosting')">
+                            <span class="tree-item-icon">🚀</span>
+                            <span>Boosting</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('image-search')">
+                            <span class="tree-item-icon">🖼️</span>
+                            <span>Image Search</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('facets')">
+                            <span class="tree-item-icon">🎯</span>
+                            <span>Facets</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 4: AI Features -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>🤖 AI Features</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('copilot')">
+                            <span class="tree-item-icon">✨</span>
+                            <span>Copilot</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('recommendation')">
+                            <span class="tree-item-icon">💡</span>
+                            <span>Recommendation Engine</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('voice')">
+                            <span class="tree-item-icon">🎤</span>
+                            <span>Voice Integration</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 5: Analytics & Testing -->
+                <div class="tree-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        <span>📈 Analytics & Testing</span>
+                        <span class="category-icon">▶</span>
+                    </div>
+                    <div class="tree-items">
+                        <div class="tree-item" onclick="showPanel('analytics')">
+                            <span class="tree-item-icon">📊</span>
+                            <span>Analytics Dashboard</span>
+                        </div>
+                        <div class="tree-item" onclick="showPanel('ab-testing')">
+                            <span class="tree-item-icon">🧪</span>
+                            <span>A/B/C Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <!-- Panels will be dynamically loaded here -->
+                <div id="data-ingestion" class="content-panel active"></div>
+                <div id="integration" class="content-panel"></div>
+                <div id="db-recommendation" class="content-panel"></div>
+                <div id="models" class="content-panel"></div>
+                <div id="rag" class="content-panel"></div>
+                <div id="graphrag" class="content-panel"></div>
+                <div id="autocomplete" class="content-panel"></div>
+                <div id="boosting" class="content-panel"></div>
+                <div id="image-search" class="content-panel"></div>
+                <div id="facets" class="content-panel"></div>
+                <div id="copilot" class="content-panel"></div>
+                <div id="recommendation" class="content-panel"></div>
+                <div id="voice" class="content-panel"></div>
+                <div id="analytics" class="content-panel"></div>
+                <div id="ab-testing" class="content-panel"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load JavaScript files -->
+    <script src="script.js"></script>
+    <script src="panels-loader.js"></script>
+    <script>
+        // Initialize panel loading system
+        window.addEventListener('load', () => {
+            preloadPanels();
+        });
+    </script>
+</body>
+</html>
+
